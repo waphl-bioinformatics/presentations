@@ -100,3 +100,9 @@
 
 /* ---------- Push slide: two code blocks side by side ---------- */
 .reveal .push-row pre code { font-size: 1.25em !important; }
+
+/* ---------- Full-screen image slides: hide footer, slide number and menu button ---------- */
+/* Add the .hide-chrome class to the slide heading */
+.reveal:has(.slides section.present.hide-chrome) .footer,
+.reveal:has(.slides section.present.hide-chrome) .slide-number,
+.reveal:has(.slides section.present.hide-chrome) .slide-menu-button { display: none !important; }

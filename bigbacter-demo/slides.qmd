@@ -338,12 +338,18 @@ nextflow run nw-page/bigbacter -r main \
   -resume
 ```
 
+## Three weeks later {.plain .hide-chrome background-image="media/three-weeks-later.png" background-size="cover" background-position="center"}
+
+::: {.notes}
+Pause here for a beat. Then: the lab is deep in a measles outbreak when one more C. striatum isolate arrives.
+:::
+
 # Run 3: a new isolate
 
 ## One more isolate arrives
 
 ::: {.lead}
-Weeks pass. The lab is deep in a **measles outbreak** when one more *C. striatum* isolate
+The lab is deep in a **measles outbreak** when one more *C. striatum* isolate
 arrives.
 :::
 
