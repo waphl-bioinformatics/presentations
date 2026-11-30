@@ -36,25 +36,21 @@ healthcare-associated pathogen.
 :::
 :::
 
-## Currently using BigBacter v1.0
-
-![](media/logos/bigbacter.png){.title-logo fig-alt="BigBacter logo"}
+## Currently using BigBacter v1.0 ![](media/logos/bigbacter.png){.heading-logo fig-alt="BigBacter logo"} {.title-logo}
 
 ::: {.lead}
 The lab already uses BigBacter v1.0 ... but _C. striatum_ has never been analyzed before. 
 
 
-**We will need to find a PopPUNK database for this species! ([available databases](https://bacpop.org/poppunk-databases/))**
+**We will need to find a PopPUNK database for this species! ([available databases](https://bacpop.org/poppunk-databases/){target="_blank"})**
 :::
 
 ![](svg/bbv1_poppunk.svg){fig-align="center" width="92%" fig-alt="BigBacter v1: many genomes of the species are used to build a PopPUNK database before the first run; only then can BigBacter v1 assign clusters and run the SNP analysis"}
 
-## Upgrading to BigBacter v2
-
-![](media/logos/bigbacter.png){.title-logo fig-alt="BigBacter logo"}
+## Upgrading to BigBacter v2 ![](media/logos/bigbacter.png){.heading-logo fig-alt="BigBacter logo"} {.title-logo}
 
 ::: {.lead}
-BigBacter v2 replaces PopPUNK with a new tool called, floc.
+BigBacter v2 replaces PopPUNK with a new tool called floc.
 
 **Floc builds each database automatically - no pre-configuration required!**
 :::
@@ -69,14 +65,14 @@ BigBacter v2 replaces PopPUNK with a new tool called, floc.
 
 ## 2. Create the samplesheet
 
-### Example:
+### Example
 ```{.csv .code-overflow-wrap filename="samplesheets/samplesheet.1.csv"}
 sample,taxa,assembly,fastq_1,fastq_2
 sim01,Corynebacterium striatum,sim01.fasta.gz,sim01_R1.fastq.gz,sim01_R2.fastq.gz
 sim02,Corynebacterium striatum,sim02.fasta.gz,sim02_R1.fastq.gz,sim02_R2.fastq.gz
 ```
 
-### Description of fields:
+### Description of fields
 :::: {.columns}
 ::: {.column width="50%"}
 ::: {.box .note title="Required"}
@@ -108,7 +104,7 @@ push: false
 - `push: false`: this will be updated later!
 
 ::: {.box .accent title="Tip"}
-Parameter or config files are highly recommended for newer version of Nextflow!
+Parameter or config files are highly recommended for newer versions of Nextflow!
 :::
 
 ## 4. Run BigBacter
@@ -141,17 +137,15 @@ Reference: https://nw-page.github.io/bigbacter-docs/docs/v2.0/pages/overview/
 Input prep is dashed: it only runs for what's missing (e.g. no assembly or no taxa in the samplesheet).
 :::
 
-## Clustering with floc
-
-![](media/logos/floc.png){.title-logo fig-alt="floc logo"}
+## Clustering with floc ![](media/logos/floc.png){.heading-logo fig-alt="floc logo"} {.title-logo .nostretch}
 
 :::{.lead}
 Floc was designed as a **more flexible alternative to PopPUNK**. 
 :::
 
-![](svg/floc_vs_poppunk.svg){fig-align="center" width="100%" fig-alt="PopPUNK (BigBacter v1) needs a database built from many samples before the first run, packs every sample into one file and can't remove just one; floc (BigBacter v2) is ready to run with one sample, stores one self-contained file per sample, and removes a sample by deleting its file"}
+![](svg/floc_vs_poppunk.svg){fig-align="center" width="92%" fig-alt="PopPUNK (BigBacter v1) needs a database built from many samples before the first run, packs every sample into one file and can't remove just one; floc (BigBacter v2) is ready to run with one sample, stores one self-contained file per sample, and removes a sample by deleting its file"}
 
-- Databases are created **automatically** using a few as a **single sample**.
+- Databases are created **automatically** from as few as a **single sample**.
 - Samples can be both added **and removed**.
 
 # Run 1 results
@@ -231,7 +225,7 @@ run 3 (one new isolate).
 ## NCBI Pathogen Detection
 
 :::{.lead}
-We decide to submit one of the samples to NCBI and request it be added to the [Pathogen Detection site](https://www.ncbi.nlm.nih.gov/pathogens/).
+We decide to submit one of the samples to NCBI and request it be added to the [Pathogen Detection site](https://www.ncbi.nlm.nih.gov/pathogens/){target="_blank"}.
 
 This reveals two closely related genomes from a different lab!
 
@@ -247,7 +241,7 @@ Optional: open NCBI Pathogen Detection and show where the accessions came from.
 :::: {.columns}
 
 ::: {.column width="50%"}
-<img src="media/dan.png" style="width: 100%; height: 560px; object-fit: cover; object-position: right;">
+<img src="media/dan.png" style="width: 100%; height: 500px; object-fit: cover; object-position: right;">
 :::
 
 ::: {.column width="50%" .dan}
@@ -274,13 +268,13 @@ Dan_Sample,Corynebacterium striatum,GCA_015946805.1
 - `sample / taxa`: the same as before
 - `genbank`: GenBank accession
 
-:::{.tip}
+::: {.box .accent title="Tip"}
 BigBacter automatically downloads assemblies and reads from NCBI when supplied GenBank or SRA accessions!
 :::
 
 ## Run 2
 :::{.lead}
-Kick of the new run using the new samplesheet and params file!
+Kick off the new run using the new samplesheet and params file!
 :::
 
 ### Example
@@ -333,7 +327,7 @@ Point out: sim01/sim02 show status "old": they came from the database and weren'
 Now there are enough samples for a tree in the Microreact report.
 :::
 
-## Push run 2 💻
+## Push run 2
 
 Set `push: true` in `params/params.2.yml`, then:
 
@@ -355,7 +349,7 @@ arrives.
 
 ```{.csv .code-overflow-wrap filename="samplesheets/samplesheet.3.csv"}
 sample,taxa,assembly,fastq_1,fastq_2
-sim03,Corynebacterium striatum,simulated/genomes/sim03.fasta.gz,simulated/fastq/sim03_R1.fastq.gz,simulated/fastq/sim03_R2.fastq.gz
+sim03,Corynebacterium striatum,sim03.fasta.gz,sim03_R1.fastq.gz,sim03_R2.fastq.gz
 ```
 
 - A **single sample** is fine. It's compared against everything in the database
@@ -386,7 +380,7 @@ Open the tree in Microreact: sim03, sim02 and GCA_002804085_1 sit together, sim0
 GCA_016085355_1 on longer branches.
 :::
 
-## Push and share 💻
+## Push and share
 
 Set `push: true` in `params/params.3.yml`, then:
 
