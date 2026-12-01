@@ -1,0 +1,8 @@
+id,run,status,included,taxa,cluster,partition,strong_links,inter_links,genome_fraction,core_fraction,length,masked,missing,mixed,variants,recomb_masked,max_snp_dist,mean_snp_dist,min_snp_dist
+PD2,1796077136,new,True,Corynebacterium_striatum,1,1,PD1:PD2,,0.942584,0.942584,3031488,0,174057,0,130,False,132,91,10
+sim02,1796077136,old,True,Corynebacterium_striatum,1,2,sim01:sim02:Reference_sim01,,0.937730,0.934113,3031488,0,188772,0,2,False,142,92,2
+sim01,1796077136,old,True,Corynebacterium_striatum,1,2,sim01:sim02:Reference_sim01,,0.937339,0.927033,3031488,0,189955,0,0,False,140,91,2
+PD1,1796077136,new,True,Corynebacterium_striatum,1,1,PD1:PD2,,0.931811,0.918698,3031488,0,206714,0,140,False,142,97,10
+Reference_sim01,1796077136,old,True,Corynebacterium_striatum,1,2,sim01:sim02:Reference_sim01,,1.000000,1.000000,3031488,0,0,0,0,False,,,
+Dan_Sample,1796077136,new,True,Corynebacterium_striatum,2,,Dan_Sample:Reference_Dan_Sample,,0.982686,0.982686,2840938,0,49188,0,0,False,,,
+Reference_Dan_Sample,1796077136,old,True,Corynebacterium_striatum,2,,Dan_Sample:Reference_Dan_Sample,,1.000000,1.000000,2840938,0,0,0,0,False,,,

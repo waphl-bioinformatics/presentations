@@ -21,34 +21,34 @@
   },
   "files": {
     "summary_file": {
-      "blob": "id,run,status,included,taxa,cluster,partition,strong_links,inter_links,genome_fraction,core_fraction,length,masked,missing,mixed,variants,recomb_masked,max_snp_dist,mean_snp_dist,min_snp_dist\nGCA_002804085_1,1795625994,old,True,Corynebacterium_striatum,1,1,GCA_002804085_1:GCA_016085355_1:sim01:sim02:sim03:Reference_sim02,,0.942591,0.942591,3031488,0,174034,0,1,False,10,5,0\nsim01,1795625994,old,True,Corynebacterium_striatum,1,1,GCA_002804085_1:sim01:sim03,GCA_016085355_1:sim02:Reference_sim02,0.937728,0.934111,3031488,0,188778,0,11,False,20,13,10\nsim03,1795625994,new,True,Corynebacterium_striatum,1,1,GCA_002804085_1:GCA_016085355_1:sim01:sim02:sim03:Reference_sim02,,0.937247,0.927131,3031488,0,190235,0,1,False,10,5,0\nsim02,1795625994,old,True,Corynebacterium_striatum,1,1,GCA_002804085_1:sim02:sim03:Reference_sim02,GCA_016085355_1:sim01,0.937171,0.920688,3031488,0,190464,0,0,False,11,6,1\nGCA_016085355_1,1795625994,old,True,Corynebacterium_striatum,1,1,GCA_002804085_1:GCA_016085355_1:sim03,sim01:sim02:Reference_sim02,0.931811,0.912836,3031488,0,206714,0,11,False,20,13,10\nReference_sim02,1795625994,old,True,Corynebacterium_striatum,1,1,GCA_002804085_1:sim02:sim03:Reference_sim02,GCA_016085355_1:sim01,1.000000,1.000000,3031488,0,0,0,0,False,,,\n",
+      "blob": "id,run,status,included,taxa,cluster,strong_links,inter_links,genome_fraction,core_fraction,length,masked,missing,mixed,variants,recomb_masked,max_snp_dist,mean_snp_dist,min_snp_dist\nDan_Sample,1796077136,new,True,Corynebacterium_striatum,2,Dan_Sample:Reference_Dan_Sample,,0.982686,0.982686,2840938,0,49188,0,0,False,,,\nReference_Dan_Sample,1796077136,old,True,Corynebacterium_striatum,2,Dan_Sample:Reference_Dan_Sample,,1.000000,1.000000,2840938,0,0,0,0,False,,,\n",
       "format": "text/csv",
       "id": "summary_file",
-      "name": "1795625994-Corynebacterium_striatum-1_summary.csv",
+      "name": "1796077136-Corynebacterium_striatum-2_summary.csv",
       "size": 1891,
       "type": "data"
     },
     "snp_tree_file": {
-      "blob": "((GCA_016085355_1:10.92033,(sim02:0.05002,Reference_sim02:0.05002):0.98584,sim03:0.03122,GCA_002804085_1:0.03092)65.00:0.00000,sim01:10.92033):0.00000;\n",
+      "blob": "",
       "format": "text/x-nh",
       "id": "snp_tree_file",
-      "name": "1795625994-Corynebacterium_striatum-1_snp-tree.nwk",
+      "name": "no_snp_tree_file",
       "size": 180,
       "type": "tree"
     },
     "snp_dist_file": {
-      "blob": ",GCA_002804085_1,GCA_016085355_1,Reference_sim02,sim01,sim02,sim03\nGCA_002804085_1,0,10,1,10,1,0\nGCA_016085355_1,10,0,11,20,11,10\nReference_sim02,1,11,0,11,0,1\nsim01,10,20,11,0,11,10\nsim02,1,11,0,11,0,1\nsim03,0,10,1,10,1,0\n",
+      "blob": ",Dan_Sample,Reference_Dan_Sample\nDan_Sample,0,0\nReference_Dan_Sample,0,0\n",
       "format": "text/csv",
       "id": "snp_dist_file",
-      "name": "1795625994-Corynebacterium_striatum-1_snp-dist-wide.csv",
+      "name": "1796077136-Corynebacterium_striatum-2_snp-dist-wide.csv",
       "size": 284,
       "type": "matrix"
     },
     "mh_dist_file": {
-      "blob": ",GCA_002804085_1,GCA_016085355_1,sim01,sim02,sim03\nGCA_002804085_1,0.0,0.43,0.01,0.0,0.0\nGCA_016085355_1,0.43,0.0,0.45,0.43,0.43\nsim01,0.01,0.45,0.0,0.02,0.01\nsim02,0.0,0.43,0.02,0.0,0.0\nsim03,0.0,0.43,0.01,0.0,0.0\n",
+      "blob": ",Dan_Sample\nDan_Sample,0.0\n",
       "format": "text/csv",
       "id": "mh_dist_file",
-      "name": "1795625994-Corynebacterium_striatum-1_mh-dist-wide.csv",
+      "name": "1796077136-Corynebacterium_striatum-2_mh-dist-wide.csv",
       "size": 284,
       "type": "matrix"
     }
@@ -86,10 +86,10 @@
   },
   "maps": {},
   "meta": {
-    "name": "Corynebacterium_striatum 1  (2026-11-25 16:59:54 UTC)",
+    "name": "Corynebacterium_striatum 2  (2026-11-30 22:18:56 UTC)",
     "image": "",
-    "timestamp": "2026-11-25T17:01:57.255Z",
-    "description": "BigBacter Microreact Report | Run time: 2026-11-25 16:59:54 UTC (1795625994) | Species: Corynebacterium_striatum | Cluster: 1 | Recombination masked: False"
+    "timestamp": "2026-11-30T22:21:08.497Z",
+    "description": "BigBacter Microreact Report | Run time: 2026-11-30 22:18:56 UTC (1796077136) | Species: Corynebacterium_striatum | Cluster: 2 | Recombination masked: False"
   },
   "networks": {},
   "notes": {},
@@ -183,14 +183,7 @@
                     "type": "tabset",
                     "id": "#6a064231-64a8-45d0-98ad-41e34d3149e0",
                     "weight": 50,
-                    "children": [
-                      {
-                        "type": "tab",
-                        "id": "tree-1",
-                        "name": "Tree",
-                        "component": "Tree"
-                      }
-                    ]
+                    "children": []
                   }
                 ]
               },
@@ -261,10 +254,6 @@
         },
         {
           "field": "cluster",
-          "fixed": false
-        },
-        {
-          "field": "partition",
           "fixed": false
         },
         {

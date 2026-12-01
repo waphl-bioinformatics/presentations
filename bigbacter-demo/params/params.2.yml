@@ -2,4 +2,4 @@
 input: samplesheets/samplesheet.2.csv
 outdir: results
 db: bigbacter_db/
-push: false
+push: true
