@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img">
+<title>Standard process: sample submission, sequencing, TheiaProk, BigBacter, report results</title>
+<rect x="22" y="28" width="556" height="452" rx="26" fill="#F2F4F5"/>
+<text x="300.0" y="62.0" font-size="20" font-weight="700" fill="#8A9296" text-anchor="middle" >Lab</text>
+<rect x="622" y="28" width="556" height="452" rx="26" fill="#EDF8F5"/>
+<text x="900.0" y="62.0" font-size="20" font-weight="700" fill="#0E8C7F" text-anchor="middle" >Bioinformatics</text>
+<rect x="1222" y="28" width="256" height="452" rx="26" fill="#ECEDF2"/>
+<text x="1350.0" y="62.0" font-size="20" font-weight="700" fill="#3C3F5C" text-anchor="middle" >Public health</text>
+<circle cx="150" cy="230" r="66" fill="#ffffff" stroke="#1f2426" stroke-width="4" />
+<g transform="rotate(20 150 230)"><rect x="137" y="192" width="26" height="12" rx="3" fill="#3C3F5C"/><path d="M140,204 V254 A10,10 0 0 0 160,254 V204" fill="#ffffff" stroke="#1f2426" stroke-width="3.5"/><path d="M141.8,230 V254 A8.2,8.2 0 0 0 158.2,254 V230 Z" fill="#F2C98A"/></g><rect x="164" y="224" width="26" height="16" rx="3" fill="#ffffff" stroke="#1f2426" stroke-width="2.5"/><line x1="169" y1="232" x2="185" y2="232" stroke="#8A9296" stroke-width="2.5" stroke-linecap="round"/>
+<text x="150.0" y="336.0" font-size="24" font-weight="700" fill="#1f2426" text-anchor="middle" >Sample submission</text>
+<text x="150.0" y="364.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >isolates arrive</text>
+<text x="150.0" y="388.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >from facilities</text>
+<line x1="224.0" y1="230.0" x2="358.0" y2="230.0" stroke="#8A9296" stroke-width="3.4" stroke-linecap="round"/><polygon points="376.0,230.0 358.0,239.0 358.0,221.0" fill="#8A9296"/>
+<circle cx="450" cy="230" r="66" fill="#ffffff" stroke="#1f2426" stroke-width="4" />
+<rect x="420" y="200" width="34" height="8" rx="4" fill="#3C3F5C"/><rect x="444" y="213" width="40" height="8" rx="4" fill="#F2C98A"/><rect x="412" y="226" width="30" height="8" rx="4" fill="#E07A5F"/><rect x="436" y="239" width="44" height="8" rx="4" fill="#3C3F5C"/><rect x="424" y="252" width="36" height="8" rx="4" fill="#F2C98A"/>
+<text x="450.0" y="336.0" font-size="24" font-weight="700" fill="#1f2426" text-anchor="middle" >Sequencing</text>
+<text x="450.0" y="364.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >whole genome</text>
+<text x="450.0" y="388.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >sequencing</text>
+<line x1="524.0" y1="230.0" x2="658.0" y2="230.0" stroke="#8A9296" stroke-width="3.4" stroke-linecap="round"/><polygon points="676.0,230.0 658.0,239.0 658.0,221.0" fill="#8A9296"/>
+<circle cx="750" cy="230" r="66" fill="#ffffff" stroke="#E07A5F" stroke-width="4" stroke-dasharray="11 8"/>
+<rect x="717" y="204" width="66" height="12" rx="6" fill="#F2C98A"/><rect x="717" y="224" width="54" height="12" rx="6" fill="#3C3F5C"/><rect x="717" y="244" width="60" height="12" rx="6" fill="#E07A5F"/>
+<text x="750.0" y="336.0" font-size="24" font-weight="700" fill="#1f2426" text-anchor="middle" >TheiaProk</text>
+<line x1="824.0" y1="230.0" x2="950.0" y2="230.0" stroke="#8A9296" stroke-width="3.4" stroke-linecap="round"/><polygon points="968.0,230.0 950.0,239.0 950.0,221.0" fill="#8A9296"/>
+<circle cx="1050" cy="230" r="76" fill="#D3EEE8" stroke="none" stroke-width="0" />
+<circle cx="1050" cy="230" r="66" fill="#ffffff" stroke="#0E8C7F" stroke-width="5" />
+<circle cx="1031" cy="218" r="19" fill="#ffffff" stroke="#1f2426" stroke-width="2.5" /><circle cx="1069" cy="242" r="19" fill="#ffffff" stroke="#1f2426" stroke-width="2.5" /><circle cx="1031" cy="211" r="5.5" fill="#3C3F5C"/><circle cx="1024" cy="223" r="5.5" fill="#3C3F5C"/><circle cx="1038" cy="223" r="5.5" fill="#3C3F5C"/><rect x="1057.5" y="230.5" width="11" height="11" rx="2" fill="#3C3F5C"/><rect x="1069.5" y="242.5" width="11" height="11" rx="2" fill="#3C3F5C"/>
+<text x="1050.0" y="336.0" font-size="24" font-weight="700" fill="#1f2426" text-anchor="middle" >BigBacter</text>
+<text x="1050.0" y="364.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >clusters · core SNPs</text>
+<text x="1050.0" y="388.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >tree · report</text>
+<line x1="1124.0" y1="230.0" x2="1258.0" y2="230.0" stroke="#8A9296" stroke-width="3.4" stroke-linecap="round"/><polygon points="1276.0,230.0 1258.0,239.0 1258.0,221.0" fill="#8A9296"/>
+<circle cx="1350" cy="230" r="66" fill="#ffffff" stroke="#1f2426" stroke-width="4" />
+<path d="M1320.48,190.64 H1361.48 L1379.52,208.67999999999998 V269.36 H1320.48 Z" fill="#ffffff" stroke="#1f2426" stroke-width="3.28" stroke-linejoin="round"/><path d="M1361.48,190.64 V208.67999999999998 H1379.52" fill="none" stroke="#1f2426" stroke-width="3.28" stroke-linejoin="round"/><path d="M1330.32,223.44 H1338.52 M1338.52,215.24 V231.64 M1338.52,215.24 H1348.36 M1348.36,210.32 V220.16 M1348.36,210.32 H1358.2 M1348.36,220.16 H1358.2 M1338.52,231.64 H1358.2" fill="none" stroke="#1f2426" stroke-width="2.05" stroke-linecap="round"/><circle cx="1363.12" cy="210.32" r="3.28" fill="#F2C98A"/><circle cx="1363.12" cy="220.16" r="3.28" fill="#F2C98A"/><circle cx="1363.12" cy="231.64" r="3.28" fill="#3C3F5C"/><line x1="1330.32" y1="243.11999999999998" x2="1369.68" y2="243.11999999999998" stroke="#1f2426" stroke-width="2.46" stroke-linecap="round"/><line x1="1330.32" y1="251.31999999999996" x2="1369.68" y2="251.31999999999996" stroke="#1f2426" stroke-width="2.46" stroke-linecap="round"/><line x1="1330.32" y1="259.52" x2="1369.68" y2="259.52" stroke="#1f2426" stroke-width="2.46" stroke-linecap="round"/>
+<text x="1350.0" y="336.0" font-size="24" font-weight="700" fill="#1f2426" text-anchor="middle" >Report results</text>
+<text x="1350.0" y="364.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >share with</text>
+<text x="1350.0" y="388.0" font-size="17" font-weight="400" fill="#5d6b6b" text-anchor="middle" >epidemiologists</text>
+<rect x="691.0" y="351" width="118.0" height="30" rx="15" fill="#ffffff" stroke="#1f2426" stroke-width="2"/><text x="750.0" y="371.5" font-size="15" font-weight="700" fill="#1f2426" text-anchor="middle" >QC</text>
+<rect x="691.0" y="387" width="118.0" height="30" rx="15" fill="#ffffff" stroke="#1f2426" stroke-width="2"/><text x="750.0" y="407.5" font-size="15" font-weight="700" fill="#1f2426" text-anchor="middle" >assembly</text>
+<rect x="691.0" y="423" width="118.0" height="30" rx="15" fill="#ffffff" stroke="#1f2426" stroke-width="2"/><text x="750.0" y="443.5" font-size="15" font-weight="700" fill="#1f2426" text-anchor="middle" >taxonomy</text>
+<rect x="670.6" y="109" width="158.8" height="34" rx="17" fill="#FBEFEA" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="7 5"/><text x="750.0" y="132.0" font-size="16" font-weight="700" fill="#E07A5F" text-anchor="middle" >skipped today</text>
+<rect x="975.4" y="109" width="149.2" height="34" rx="17" fill="#ffffff" stroke="#0E8C7F" stroke-width="2.5"/><text x="1050.0" y="132.0" font-size="16" font-weight="700" fill="#0E8C7F" text-anchor="middle" >today's demo</text>
+<text x="900.0" y="216.0" font-size="14" font-weight="700" fill="#0E8C7F" text-anchor="middle" >assemblies</text>
+<text x="900.0" y="260.0" font-size="14" font-weight="700" fill="#0E8C7F" text-anchor="middle" >+ taxonomy</text>
+</svg>

@@ -36,26 +36,14 @@ healthcare-associated pathogen.
 :::
 :::
 
-## Currently using BigBacter v1.0 ![](media/logos/bigbacter.png){.heading-logo fig-alt="BigBacter logo"} {.title-logo}
+## Our standard process
+
+![](svg/standard_process.svg){fig-align="center" width="100%" fig-alt="Standard process flowchart: sample submission and sequencing in the lab; TheiaProk (QC, assembly, taxonomy, skipped today) then BigBacter (today's demo) in bioinformatics; then report results to epidemiologists"}
 
 ::: {.lead}
-The lab already uses BigBacter v1.0 ... but _C. striatum_ has never been analyzed before. 
-
-
-**We will need to find a PopPUNK database for this species! ([available databases](https://bacpop.org/poppunk-databases/){target="_blank"})**
+Samples first go through **TheiaProk** for basic QC, assembly and taxonomic assignment.
+We're **skipping that step today** for time, and starting BigBacter from the **TheiaProk outputs**.
 :::
-
-![](svg/bbv1_poppunk.svg){fig-align="center" width="92%" fig-alt="BigBacter v1: many genomes of the species are used to build a PopPUNK database before the first run; only then can BigBacter v1 assign clusters and run the SNP analysis"}
-
-## Upgrading to BigBacter v2 ![](media/logos/bigbacter.png){.heading-logo fig-alt="BigBacter logo"} {.title-logo}
-
-::: {.lead}
-BigBacter v2 replaces PopPUNK with a new tool called floc.
-
-**Floc builds each database automatically - no pre-configuration required!**
-:::
-
-![](svg/bbv2_floc.svg){fig-align="center" width="92%" fig-alt="BigBacter v2: one or more samples of any species go into BigBacter v2, floc clusters them on the fly, and the database is created automatically on push and grows with every run"}
 
 # Run 1
 
@@ -64,6 +52,10 @@ BigBacter v2 replaces PopPUNK with a new tool called floc.
 ![](svg/getting_started.svg){fig-align="center" width="100%" fig-alt="Three steps: 1, install Nextflow version 25.04 or later with Java 17 or later; 2, install a container engine (Docker, Podman, Apptainer or Singularity); 3, test the install with nextflow run nw-page/bigbacter -r main -profile test,docker"}
 
 ## 2. Create the samplesheet
+
+::: {.lead}
+We're using the **assemblies and taxonomy from TheiaProk**, so BigBacter can skip those steps.
+:::
 
 ### Example
 ```{.csv .code-overflow-wrap filename="samplesheets/samplesheet.1.csv"}
@@ -82,7 +74,7 @@ sim02,Corynebacterium striatum,sim02.fasta.gz,sim02_R1.fastq.gz,sim02_R2.fastq.g
 :::
 ::: {.column width="50%"}
 ::: {.box .plain title="Optional"}
-- `taxa` and `assembly`: **reuse outputs from your routine pipeline**
+- `taxa` and `assembly`: **reuse TheiaProk outputs**
 - Skips taxonomic classification and assembly
 :::
 :::
@@ -139,14 +131,15 @@ Input prep is dashed: it only runs for what's missing (e.g. no assembly or no ta
 
 ## Clustering with floc ![](media/logos/floc.png){.heading-logo fig-alt="floc logo"} {.title-logo .nostretch}
 
-:::{.lead}
-Floc was designed as a **more flexible alternative to PopPUNK**. 
+::: {.lead}
+BigBacter v1 needed a PopPUNK database, and **none exists for *Corynebacterium***
+([available databases](https://bacpop.org/poppunk-databases/){target="_blank"}): normally a **major roadblock**!
+Floc is a **more flexible alternative**.
 :::
 
-![](svg/floc_vs_poppunk.svg){fig-align="center" width="92%" fig-alt="PopPUNK (BigBacter v1) needs a database built from many samples before the first run, packs every sample into one file and can't remove just one; floc (BigBacter v2) is ready to run with one sample, stores one self-contained file per sample, and removes a sample by deleting its file"}
+![](svg/floc_vs_poppunk.svg){fig-align="center" width="72%" fig-alt="PopPUNK (BigBacter v1) needs a database built from many samples before the first run, packs every sample into one file and can't remove just one; floc (BigBacter v2) is ready to run with one sample, stores one self-contained file per sample, and removes a sample by deleting its file"}
 
-- Databases are created **automatically** from as few as a **single sample**.
-- Samples can be both added **and removed**.
+- Databases are created **automatically** from a **single sample**, and samples can be **added and removed**
 
 # Run 1 results
 
