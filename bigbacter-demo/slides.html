@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Jared Johnson, PhD">
-  <meta name="dcterms.date" content="2026-11-30">
+  <meta name="dcterms.date" content="2026-12-01">
   <title>BigBacter v2: Live Demo</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -563,6 +563,7 @@ line-height: 1.45;
 }
 
 .reveal table { font-size: 0.8em; }
+.reveal table th, .reveal table td { white-space: nowrap; } 
 
 .reveal .lead {
 font-size: 1.15em;
@@ -1166,7 +1167,7 @@ Jared Johnson, PhD
     </div>
 </div>
 
-  <p class="date">2026-11-30</p>
+  <p class="date">2026-12-01</p>
 </section>
 <section>
 <section id="setting-the-stage" class="title-slide slide level1 center">
@@ -1343,6 +1344,19 @@ display:block!important;
 <li><p><strong>Decide.</strong> Happy with the results? Push them to the database</p></li>
 </ol>
 </div>
+<aside class="notes">
+<p>Expected for run 1 (backup: outputs/1796076882-summary.csv and outputs/1796076882-Corynebacterium_striatum-1.microreact): sim01 and sim02 both land in cluster 1, sim01 is chosen as the reference (Reference_sim01 row), and they’re 2 SNPs apart: a strong link. With only two isolates there’s no tree yet.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
 </section>
 <section id="push-the-samples" class="slide level2">
 <h2>6. Push the samples</h2>
@@ -1506,66 +1520,65 @@ display:block!important;
 <section id="run-2-results" class="slide level2">
 <h2>Run 2 results</h2>
 <table class="caption-top">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>id</th>
 <th>status</th>
 <th>cluster</th>
+<th>partition</th>
 <th>strong links</th>
 <th>SNPs (min–max)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>GCA_002804085_1</td>
+<td>PD1</td>
 <td>new</td>
 <td>1</td>
-<td>GCA_016085355_1, sim01, sim02, Reference_sim02</td>
-<td>1–10</td>
+<td>1</td>
+<td>PD2</td>
+<td>10–142</td>
 </tr>
 <tr class="even">
-<td>GCA_016085355_1</td>
+<td>PD2</td>
 <td>new</td>
 <td>1</td>
-<td>GCA_002804085_1</td>
-<td>10–20</td>
+<td>1</td>
+<td>PD1</td>
+<td>10–132</td>
 </tr>
 <tr class="odd">
 <td>sim01</td>
 <td>old</td>
 <td>1</td>
-<td>GCA_002804085_1</td>
-<td>10–20</td>
+<td>2</td>
+<td>sim02, Reference_sim01</td>
+<td>2–140</td>
 </tr>
 <tr class="even">
 <td>sim02</td>
 <td>old</td>
 <td>1</td>
-<td>GCA_002804085_1, Reference_sim02</td>
-<td>1–11</td>
+<td>2</td>
+<td>sim01, Reference_sim01</td>
+<td>2–142</td>
 </tr>
 <tr class="odd">
-<td><strong>Dan_Request</strong></td>
+<td><strong>Dan_Sample</strong></td>
 <td>new</td>
 <td><strong>2</strong></td>
 <td>–</td>
+<td>Reference_Dan_Sample</td>
 <td>–</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>GCA_002804085_1</strong> is <strong>1 SNP</strong> from sim02: a public genome closely linked to our outbreak</li>
-<li><strong>Dan_Request</strong> forms its own <strong>cluster 2</strong>, with its own reference → <strong>not related</strong></li>
+<li><strong>PD1</strong> and <strong>PD2</strong> join cluster 1, but in a <strong>separate partition</strong>: 130–142 SNPs from our isolates → <strong>not linked</strong> to our outbreak</li>
+<li><strong>Dan_Sample</strong> forms its own <strong>cluster 2</strong>, with its own reference → <strong>not related</strong></li>
 </ul>
 <aside class="notes">
-<p>Backup: outputs/1795625861-summary.csv and the matching .microreact. Point out: sim01/sim02 show status “old”: they came from the database and weren’t re-mapped. Now there are enough samples for a tree in the Microreact report.</p>
+<p>Backup: outputs/1796077136-summary.csv, plus outputs/1796077136-Corynebacterium_striatum-1.microreact (cluster 1) and -2.microreact (cluster 2). Same cluster, different partition: floc grouped them as the same broad lineage, but the tree splits them more than 100 substitutions apart (like sample D on the linkage slide). PD1 and PD2 are 10 SNPs from each other, a strong link between the two public genomes. sim01/sim02 show status “old”: they came from the database and weren’t re-mapped. The cluster 1 tree has two clades: PD1 + PD2, and sim01 + sim02 + Reference_sim01.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1628,12 +1641,22 @@ sim03,Corynebacterium striatum,sim03.fasta.gz,sim03_R1.fastq.gz,sim03_R2.fastq.g
 </section>
 <section id="run-3-results" class="slide level2">
 <h2>Run 3 results</h2>
-<table class="caption-top">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>id</th>
 <th>status</th>
 <th>cluster</th>
+<th>partition</th>
+<th>strong links</th>
 <th>SNPs (min–max)</th>
 </tr>
 </thead>
@@ -1642,41 +1665,51 @@ sim03,Corynebacterium striatum,sim03.fasta.gz,sim03_R1.fastq.gz,sim03_R2.fastq.g
 <td><strong>sim03</strong></td>
 <td><strong>new</strong></td>
 <td>1</td>
-<td><strong>0–10</strong></td>
-</tr>
-<tr class="even">
-<td>GCA_002804085_1</td>
-<td>old</td>
-<td>1</td>
-<td>0–10</td>
-</tr>
-<tr class="odd">
-<td>GCA_016085355_1</td>
-<td>old</td>
-<td>1</td>
-<td>10–20</td>
+<td><strong>2</strong></td>
+<td>sim01, sim02, Reference_sim01</td>
+<td><strong>1–141</strong></td>
 </tr>
 <tr class="even">
 <td>sim01</td>
 <td>old</td>
 <td>1</td>
-<td>10–20</td>
+<td>2</td>
+<td>sim02, sim03, Reference_sim01</td>
+<td>1–140</td>
 </tr>
 <tr class="odd">
 <td>sim02</td>
 <td>old</td>
 <td>1</td>
-<td>1–11</td>
+<td>2</td>
+<td>sim01, sim03, Reference_sim01</td>
+<td>2–142</td>
+</tr>
+<tr class="even">
+<td>PD1</td>
+<td>old</td>
+<td>1</td>
+<td>1</td>
+<td>PD2</td>
+<td>10–142</td>
+</tr>
+<tr class="odd">
+<td>PD2</td>
+<td>old</td>
+<td>1</td>
+<td>1</td>
+<td>PD1</td>
+<td>10–132</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>sim03 joins <strong>cluster 1</strong> with <strong>strong links to every member</strong> (0 SNPs from GCA_002804085_1, 1 from sim02)</li>
-<li>Only cluster 1 was re-analyzed. <strong>Cluster 2 had no new samples</strong></li>
-<li>Only sim03 was mapped. Everything else came from the database</li>
+<li>sim03 joins <strong>our outbreak’s partition</strong> with <strong>strong links</strong> to sim01 (<strong>1 SNP</strong>) and sim02 (<strong>3 SNPs</strong>)</li>
+<li>Still <strong>no link</strong> to the public genomes (131–141 SNPs from PD1/PD2)</li>
+<li>Only cluster 1 was re-analyzed (<strong>cluster 2 had no new samples</strong>), and only sim03 was mapped</li>
 </ul>
 <aside class="notes">
-<p>Backup: outputs/1795625994-summary.csv and the matching .microreact. Open the tree in Microreact: sim03, sim02 and GCA_002804085_1 sit together, sim01 and GCA_016085355_1 on longer branches.</p>
+<p>Backup: outputs/1796077293-summary.csv and outputs/1796077293-Corynebacterium_striatum-1.microreact. Open the tree in Microreact: sim03 sits with sim01, sim02 and Reference_sim01; PD1 and PD2 form a separate clade about 140 SNPs away.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1712,7 +1745,7 @@ display:block!important;
 <li><strong>Run → review → push</strong> with <code>-resume</code>, so only results you’ve checked go into the database</li>
 <li>The database <strong>grows with every run</strong>: new samples are compared against everything before them, and old samples aren’t reprocessed</li>
 <li><strong>Public context is just an accession</strong> in the samplesheet</li>
-<li>Separate clusters are an answer too: <strong>Dan_Request is not part of this outbreak</strong></li>
+<li>Separate clusters and partitions are answers too: <strong>Dan_Sample, PD1 and PD2 aren’t part of this outbreak</strong></li>
 </ul>
 </section>
 <section id="resources" class="slide level2">

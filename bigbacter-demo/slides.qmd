@@ -174,6 +174,12 @@ Floc was designed as a **more flexible alternative to PopPUNK**.
 4. **Decide.** Happy with the results? Push them to the database
 :::
 
+::: {.notes}
+Expected for run 1 (backup: outputs/1796076882-summary.csv and outputs/1796076882-Corynebacterium_striatum-1.microreact):
+sim01 and sim02 both land in cluster 1, sim01 is chosen as the reference (Reference_sim01 row),
+and they're 2 SNPs apart: a strong link. With only two isolates there's no tree yet.
+:::
+
 
 ## 6. Push the samples
 
@@ -310,21 +316,25 @@ These are BigBacter defaults, not outbreak definitions for C. striatum. Agree on
 
 ## Run 2 results
 
-| id | status | cluster | strong links | SNPs (min–max) |
-|---|---|---|---|---|
-| GCA_002804085_1 | new | 1 | GCA_016085355_1, sim01, sim02, Reference_sim02 | 1–10 |
-| GCA_016085355_1 | new | 1 | GCA_002804085_1 | 10–20 |
-| sim01 | old | 1 | GCA_002804085_1 | 10–20 |
-| sim02 | old | 1 | GCA_002804085_1, Reference_sim02 | 1–11 |
-| **Dan_Request** | new | **2** | – | – |
+| id | status | cluster | partition | strong links | SNPs (min–max) |
+|---|---|---|---|---|---|
+| PD1 | new | 1 | 1 | PD2 | 10–142 |
+| PD2 | new | 1 | 1 | PD1 | 10–132 |
+| sim01 | old | 1 | 2 | sim02, Reference_sim01 | 2–140 |
+| sim02 | old | 1 | 2 | sim01, Reference_sim01 | 2–142 |
+| **Dan_Sample** | new | **2** | – | Reference_Dan_Sample | – |
 
-- **GCA_002804085_1** is **1 SNP** from sim02: a public genome closely linked to our outbreak
-- **Dan_Request** forms its own **cluster 2**, with its own reference → **not related**
+- **PD1** and **PD2** join cluster 1, but in a **separate partition**: 130–142 SNPs from our isolates → **not linked** to our outbreak
+- **Dan_Sample** forms its own **cluster 2**, with its own reference → **not related**
 
 ::: {.notes}
-Backup: outputs/1795625861-summary.csv and the matching .microreact.
-Point out: sim01/sim02 show status "old": they came from the database and weren't re-mapped.
-Now there are enough samples for a tree in the Microreact report.
+Backup: outputs/1796077136-summary.csv, plus outputs/1796077136-Corynebacterium_striatum-1.microreact (cluster 1)
+and -2.microreact (cluster 2).
+Same cluster, different partition: floc grouped them as the same broad lineage, but the tree splits them
+more than 100 substitutions apart (like sample D on the linkage slide).
+PD1 and PD2 are 10 SNPs from each other, a strong link between the two public genomes.
+sim01/sim02 show status "old": they came from the database and weren't re-mapped.
+The cluster 1 tree has two clades: PD1 + PD2, and sim01 + sim02 + Reference_sim01.
 :::
 
 ## Push run 2
@@ -368,22 +378,22 @@ nextflow run nw-page/bigbacter -r main \
 
 ## Run 3 results
 
-| id | status | cluster | SNPs (min–max) |
-|---|---|---|---|
-| **sim03** | **new** | 1 | **0–10** |
-| GCA_002804085_1 | old | 1 | 0–10 |
-| GCA_016085355_1 | old | 1 | 10–20 |
-| sim01 | old | 1 | 10–20 |
-| sim02 | old | 1 | 1–11 |
+| id | status | cluster | partition | strong links | SNPs (min–max) |
+|---|---|---|---|---|---|
+| **sim03** | **new** | 1 | **2** | sim01, sim02, Reference_sim01 | **1–141** |
+| sim01 | old | 1 | 2 | sim02, sim03, Reference_sim01 | 1–140 |
+| sim02 | old | 1 | 2 | sim01, sim03, Reference_sim01 | 2–142 |
+| PD1 | old | 1 | 1 | PD2 | 10–142 |
+| PD2 | old | 1 | 1 | PD1 | 10–132 |
 
-- sim03 joins **cluster 1** with **strong links to every member** (0 SNPs from GCA_002804085_1, 1 from sim02)
-- Only cluster 1 was re-analyzed. **Cluster 2 had no new samples**
-- Only sim03 was mapped. Everything else came from the database
+- sim03 joins **our outbreak's partition** with **strong links** to sim01 (**1 SNP**) and sim02 (**3 SNPs**)
+- Still **no link** to the public genomes (131–141 SNPs from PD1/PD2)
+- Only cluster 1 was re-analyzed (**cluster 2 had no new samples**), and only sim03 was mapped
 
 ::: {.notes}
-Backup: outputs/1795625994-summary.csv and the matching .microreact.
-Open the tree in Microreact: sim03, sim02 and GCA_002804085_1 sit together, sim01 and
-GCA_016085355_1 on longer branches.
+Backup: outputs/1796077293-summary.csv and outputs/1796077293-Corynebacterium_striatum-1.microreact.
+Open the tree in Microreact: sim03 sits with sim01, sim02 and Reference_sim01; PD1 and PD2 form a separate clade
+about 140 SNPs away.
 :::
 
 ## Push and share
@@ -410,7 +420,7 @@ Share the Microreact report and run summary with the epis.
 - The database **grows with every run**: new samples are compared against everything before them,
   and old samples aren't reprocessed
 - **Public context is just an accession** in the samplesheet
-- Separate clusters are an answer too: **Dan_Request is not part of this outbreak**
+- Separate clusters and partitions are answers too: **Dan_Sample, PD1 and PD2 aren't part of this outbreak**
 
 ## Resources
 

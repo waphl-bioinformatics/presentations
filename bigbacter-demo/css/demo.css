@@ -8,6 +8,7 @@
 
 /* Keep wide tables compact */
 .reveal table { font-size: 0.8em; }
+.reveal table th, .reveal table td { white-space: nowrap; }   /* keep results tables compact */
 
 /* Big statement at the top of a slide */
 .reveal .lead {
