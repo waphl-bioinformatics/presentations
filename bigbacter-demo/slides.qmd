@@ -49,9 +49,49 @@ We're **skipping that step today** for time, and starting BigBacter from the **T
 
 ## 1. Getting started with BigBacter
 
-![](svg/getting_started.svg){fig-align="center" width="100%" fig-alt="Three steps: 1, install Nextflow version 25.04 or later with Java 17 or later; 2, install a container engine (Docker, Podman, Apptainer or Singularity); 3, test the install with nextflow run nw-page/bigbacter -r main -profile test,docker"}
+![](svg/getting_started.svg){fig-align="center" width="100%" fig-alt="Three steps: 1, install Nextflow version 25.04 or later with Java 17 or later; 2, install a container engine (Docker, Podman, Apptainer or Singularity); 3, test the install with nextflow run nw-page/bigbacter -r v2.2.0 -profile test,docker"}
 
-## 2. Create the samplesheet
+## 2. Kick off the run
+
+### Example
+```bash
+nextflow run nw-page/bigbacter \
+    -r v2.2.0 \
+    -profile docker,pc \
+    -params-file params/params.1.yml
+```
+
+### Description of fields
+- `-r v2.2.0`: use v2.2.0 branch of `nw-page/bigbacter` repo
+- `-profile docker,pc`: use the Docker engine and adjust resources for running on a PC
+- `-params-file`: all the run settings in one file (next slide)
+
+::: {.box .plain .center}
+⏱ Should take about 3 mins to complete
+:::
+
+# While that's running…
+
+## 3. The parameter file
+
+### Example
+```{.yaml filename="params/params.1.yml"}
+input: samplesheets/samplesheet.1.csv
+outdir: results
+db: bigbacter_db/
+push: false
+```
+### Description of fields
+- `input`: path to samplesheet
+- `outdir`: results for this run
+- `db`: path to BigBacter database
+- `push: false`: this will be updated later!
+
+::: {.box .accent title="Tip"}
+Parameter or config files are highly recommended for newer versions of Nextflow!
+:::
+
+## 4. The samplesheet
 
 ::: {.lead}
 We're using the **assemblies and taxonomy from TheiaProk**, so BigBacter can skip those steps.
@@ -80,46 +120,6 @@ sim02,Corynebacterium striatum,sim02.fasta.gz,sim02_R1.fastq.gz,sim02_R2.fastq.g
 :::
 ::::
 
-## 3. Create the parameter file
-
-### Example
-```{.yaml filename="params/params.1.yml"}
-input: samplesheets/samplesheet.1.csv
-outdir: results
-db: bigbacter_db/
-push: false
-```
-### Description of fields
-- `input`: path to samplesheet
-- `outdir`: results for this run
-- `db`: path to BigBacter database
-- `push: false`: this will be updated later!
-
-::: {.box .accent title="Tip"}
-Parameter or config files are highly recommended for newer versions of Nextflow!
-:::
-
-## 4. Run BigBacter
-
-### Example
-```bash
-nextflow run nw-page/bigbacter \
-    -r main \
-    -profile docker,pc \
-    -params-file params/params.1.yml
-```
-
-### Description of fields
-- `-r main`: use main branch of `nw-page/bigbacter` repo
-- `-profile docker,pc`: use the Docker engine and adjust resources for running on a PC
-- `-params-file`: use the params file we created on the previous slide
-
-::: {.box .plain .center}
-⏱ Should take about 3 mins to complete
-:::
-
-# While that's running…
-
 ## How BigBacter works
 
 ![](svg/how_bigbacter_works.svg){fig-align="center" width="100%" fig-alt="BigBacter pipeline: samplesheet, input prep, cluster with floc, select reference, core SNPs, tree, report; the database supplies existing clusters, references and historic samples and receives results on push"}
@@ -128,18 +128,6 @@ nextflow run nw-page/bigbacter \
 Reference: https://nw-page.github.io/bigbacter-docs/docs/v2.0/pages/overview/
 Input prep is dashed: it only runs for what's missing (e.g. no assembly or no taxa in the samplesheet).
 :::
-
-## Clustering with floc ![](media/logos/floc.png){.heading-logo fig-alt="floc logo"} {.title-logo .nostretch}
-
-::: {.lead}
-BigBacter v1 needed a PopPUNK database, and **none exists for *Corynebacterium***
-([available databases](https://bacpop.org/poppunk-databases/){target="_blank"}): normally a **major roadblock**!
-Floc is a **more flexible alternative**.
-:::
-
-![](svg/floc_vs_poppunk.svg){fig-align="center" width="72%" fig-alt="PopPUNK (BigBacter v1) needs a database built from many samples before the first run, packs every sample into one file and can't remove just one; floc (BigBacter v2) is ready to run with one sample, stores one self-contained file per sample, and removes a sample by deleting its file"}
-
-- Databases are created **automatically** from a **single sample**, and samples can be **added and removed**
 
 # Run 1 results
 
@@ -173,7 +161,6 @@ sim01 and sim02 both land in cluster 1, sim01 is chosen as the reference (Refere
 and they're 2 SNPs apart: a strong link. With only two isolates there's no tree yet.
 :::
 
-
 ## 6. Push the samples
 
 :::{.lead}
@@ -194,7 +181,7 @@ push: true
 :::
 ::: {.column width="50%"}
 ```bash
-nextflow run nw-page/bigbacter -r main \
+nextflow run nw-page/bigbacter -r v2.2.0 \
   -profile docker,pc \
   -params-file params/params.1.yml \
   -resume
@@ -212,49 +199,33 @@ nextflow run nw-page/bigbacter -r main \
 
 ## The database grows with every run
 
-![](svg/database_grows.svg){fig-align="center" width="100%" fig-alt="Three runs each push into the C. striatum database, which grows from 2 to 5 to 6 samples; each run is compared against everything already in the database"}
+![](svg/database_grows.svg){fig-align="center" width="100%" fig-alt="Two runs each push into the C. striatum database, which grows from 2 to 5 samples and 1 to 2 clusters; run 2 is compared against everything already in the database"}
 
 ::: {.notes}
-This is the arc of the rest of the demo: run 1 (outbreak isolates), run 2 (NCBI context + epi request),
-run 3 (one new isolate).
+This is the arc of the rest of the demo: run 1 (outbreak isolates), then run 2 (NCBI context + epi request).
 :::
 
 # Run 2: adding contextual samples
 
-## NCBI Pathogen Detection
-
+## Kick off run 2
 :::{.lead}
-We decide to submit one of the samples to NCBI and request it be added to the [Pathogen Detection site](https://www.ncbi.nlm.nih.gov/pathogens/){target="_blank"}.
-
-This reveals two closely related genomes from a different lab!
-
-**We want to add these samples to our BigBacter database...**
+Kick off the new run with the new params file. We'll walk through **how the inputs were made** while it runs!
 :::
 
-::: {.notes}
-Optional: open NCBI Pathogen Detection and show where the accessions came from.
+### Example
+```bash
+nextflow run nw-page/bigbacter -r v2.2.0 \
+  -profile docker,pc \
+  -params-file params/params.2.yml
+```
+
+::: {.box .plain .center}
+⏱ Should take about 2 mins to complete
 :::
 
-## Epi request
+# While that's running…
 
-:::: {.columns}
-
-::: {.column width="50%"}
-<img src="media/dan.png" style="width: 100%; height: 500px; object-fit: cover; object-position: right;">
-:::
-
-::: {.column width="50%" .dan}
-One of the genomic epis, **Dan**, is certain he has found an additional linkage on NCBI and has requested you include it...
-
-
-
-
-...sure thing, Dan! 🙄
-:::
-
-::::
-
-## Create the samplesheet (again)
+## The samplesheet (again)
 
 ### Example
 ```{.csv filename="samplesheets/samplesheet.2.csv"}
@@ -267,144 +238,85 @@ Dan_Sample,Corynebacterium striatum,GCA_015946805.1
 - `sample / taxa`: the same as before
 - `genbank`: GenBank accession
 
+:::: {.bottom-row}
+::: {.bottom-tip}
 ::: {.box .accent title="Tip"}
 BigBacter automatically downloads assemblies and reads from NCBI when supplied GenBank or SRA accessions!
 :::
-
-## Run 2
-:::{.lead}
-Kick off the new run using the new samplesheet and params file!
 :::
+::: {.fragment .fade-up .dan-popup}
+<img src="media/dan.png" alt="Dan, a genomic epidemiologist, looking excited">
 
-### Example
-```bash
-nextflow run nw-page/bigbacter -r main \
-  -profile docker,pc \
-  -params-file params/params.2.yml
-```
+::: {.dan-popup-text}
+**Dan** (genomic epi) is *certain* he found another link on NCBI and wants it included...
 
-::: {.box .plain .center}
-⏱ Should take about 2 mins to complete
+...sure thing, Dan! 🙄
 :::
+:::
+::::
 
-# While that's running…
+## What's new in v2: floc and polycore
 
-## Core genome with polycore
-
-![](svg/polycore_core_genome.svg){fig-align="center" width="100%" fig-alt="BigBacter v1 used snp-sites then snp-dists for a strict core only; BigBacter v2 uses polycore for a strict or soft core. In an example of 10 samples by 14 sites, a strict core keeps 8 sites and a 90% soft core keeps 12"}
+:::: {.columns .v2-cards}
+::: {.column width="50%"}
+::: {.box .note title="floc replaces PopPUNK (clustering)"}
+- **No pre-built database** needed. There isn't one for *Corynebacterium*
+  ([PopPUNK databases](https://bacpop.org/poppunk-databases/){target="_blank"})
+- Start from **1 sample**, and **add or remove** samples later
+:::
+:::
+::: {.column width="50%"}
+::: {.box .note title="polycore replaces snp-sites + snp-dists"}
+- Core alignment and SNP distances in **one step**
+- **Soft core** by default: keeps sites found in **≥ 90%** of samples
+:::
+:::
+::::
 
 ::: {.notes}
-polycore builds the core alignment, constant sites and pairwise SNP distances in one step.
-Default --min_core_fraction 0.9: a reference site is kept if it's covered in at least 90% of samples.
-Samples already in the database aren't re-mapped: their per-sample variant files are reused.
-:::
-
-## Reading the tree: linkage
-
-![](svg/linkage_tree.svg){fig-align="center" width="100%" fig-alt="Tree where samples A and B are 6 SNPs apart (strong link, 10 SNPs or fewer), C is about 33 SNPs from them (intermediate link, 11 to 50 SNPs), and D is more than 100 substitutions away in a separate partition"}
-
-::: {.notes}
-These are BigBacter defaults, not outbreak definitions for C. striatum. Agree on thresholds with epis.
+Keep this brief while run 2 finishes.
+Normally the missing PopPUNK database would be a major roadblock for a new species like C. striatum.
+floc defaults: --clust_dist 0.1, --clust_assign_hashfreq 0.6. polycore: --min_core_fraction 0.9.
 :::
 
 ## Run 2 results
 
-| id | status | cluster | partition | strong links | SNPs (min–max) |
-|---|---|---|---|---|---|
-| PD1 | new | 1 | 1 | PD2 | 10–142 |
-| PD2 | new | 1 | 1 | PD1 | 10–132 |
-| sim01 | old | 1 | 2 | sim02, Reference_sim01 | 2–140 |
-| sim02 | old | 1 | 2 | sim01, Reference_sim01 | 2–142 |
-| **Dan_Sample** | new | **2** | – | Reference_Dan_Sample | – |
+::: {.numbered-steps}
+1. **Find the run.** Each run gets a run ID (a timestamp) and its own folder
 
-- **PD1** and **PD2** join cluster 1, but in a **separate partition**: 130–142 SNPs from our isolates → **not linked** to our outbreak
-- **Dan_Sample** forms its own **cluster 2**, with its own reference → **not related**
+   ```bash
+   ls results/
+   ```
+
+2. **Open the run summary.** Which cluster did each sample land in, and how is it linked?
+
+   ```bash
+   results/<run ID>/<run ID>-summary.csv
+   ```
+
+3. **Open the Microreact report.** Drag it onto [microreact.org/upload](https://microreact.org/upload){target="_blank"}
+
+   ```bash
+   results/<run ID>/Corynebacterium_striatum/1/report/*.microreact
+   ```
+
+4. **Push and share.** Set `push: true` in `params/params.2.yml`, resume, and send the report to the epis
+
+   ```bash
+   nextflow run nw-page/bigbacter -r v2.2.0 -profile docker,pc \
+     -params-file params/params.2.yml -resume
+   ```
+:::
 
 ::: {.notes}
 Backup: outputs/1796077136-summary.csv, plus outputs/1796077136-Corynebacterium_striatum-1.microreact (cluster 1)
 and -2.microreact (cluster 2).
 Same cluster, different partition: floc grouped them as the same broad lineage, but the tree splits them
-more than 100 substitutions apart (like sample D on the linkage slide).
+more than 100 substitutions apart.
 PD1 and PD2 are 10 SNPs from each other, a strong link between the two public genomes.
 sim01/sim02 show status "old": they came from the database and weren't re-mapped.
 The cluster 1 tree has two clades: PD1 + PD2, and sim01 + sim02 + Reference_sim01.
 :::
-
-## Push run 2
-
-Set `push: true` in `params/params.2.yml`, then:
-
-```bash
-nextflow run nw-page/bigbacter -r main \
-  -profile docker,pc \
-  -params-file params/params.2.yml \
-  -resume
-```
-
-## Three weeks later {.plain .hide-chrome background-image="media/three-weeks-later.png" background-size="cover" background-position="center"}
-
-::: {.notes}
-Pause here for a beat. Then: the lab is deep in a measles outbreak when one more C. striatum isolate arrives.
-:::
-
-# Run 3: a new isolate
-
-## One more isolate arrives
-
-::: {.lead}
-The lab is deep in a **measles outbreak** when one more *C. striatum* isolate
-arrives.
-:::
-
-```{.csv .code-overflow-wrap filename="samplesheets/samplesheet.3.csv"}
-sample,taxa,assembly,fastq_1,fastq_2
-sim03,Corynebacterium striatum,sim03.fasta.gz,sim03_R1.fastq.gz,sim03_R2.fastq.gz
-```
-
-- A **single sample** is fine. It's compared against everything in the database
-
-```bash
-nextflow run nw-page/bigbacter -r main \
-  -profile docker,pc \
-  -params-file params/params.3.yml
-```
-
-## Run 3 results
-
-| id | status | cluster | partition | strong links | SNPs (min–max) |
-|---|---|---|---|---|---|
-| **sim03** | **new** | 1 | **2** | sim01, sim02, Reference_sim01 | **1–141** |
-| sim01 | old | 1 | 2 | sim02, sim03, Reference_sim01 | 1–140 |
-| sim02 | old | 1 | 2 | sim01, sim03, Reference_sim01 | 2–142 |
-| PD1 | old | 1 | 1 | PD2 | 10–142 |
-| PD2 | old | 1 | 1 | PD1 | 10–132 |
-
-- sim03 joins **our outbreak's partition** with **strong links** to sim01 (**1 SNP**) and sim02 (**3 SNPs**)
-- Still **no link** to the public genomes (131–141 SNPs from PD1/PD2)
-- Only cluster 1 was re-analyzed (**cluster 2 had no new samples**), and only sim03 was mapped
-
-::: {.notes}
-Backup: outputs/1796077293-summary.csv and outputs/1796077293-Corynebacterium_striatum-1.microreact.
-Open the tree in Microreact: sim03 sits with sim01, sim02 and Reference_sim01; PD1 and PD2 form a separate clade
-about 140 SNPs away.
-:::
-
-## Push and share
-
-Set `push: true` in `params/params.3.yml`, then:
-
-```bash
-nextflow run nw-page/bigbacter -r main \
-  -profile docker,pc \
-  -params-file params/params.3.yml \
-  -resume
-```
-
-::: {.box .accent}
-Share the Microreact report and run summary with the epis.
-:::
-
-# Wrap-up
 
 ## Takeaways
 
@@ -420,6 +332,6 @@ Share the Microreact report and run summary with the epis.
 - Docs: [nw-page.github.io/bigbacter-docs](https://nw-page.github.io/bigbacter-docs/){target="_blank"}
 - Code: [github.com/nw-page/bigbacter](https://github.com/nw-page/bigbacter){target="_blank"}
 - floc: [github.com/nw-page/floc](https://github.com/nw-page/floc){target="_blank"}
-- Demo files: [github.com/waphl-bioinformatics/presentations](https://github.com/waphl-bioinformatics/presentations/tree/main/bigbacter-demo){target="_blank"}
+- Demo files: [github.com/waphl-bioinformatics/presentations](https://github.com/waphl-bioinformatics/presentations/tree/v2.2.0/bigbacter-demo){target="_blank"}
 
 ## Questions?
