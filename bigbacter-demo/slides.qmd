@@ -318,20 +318,30 @@ sim01/sim02 show status "old": they came from the database and weren't re-mapped
 The cluster 1 tree has two clades: PD1 + PD2, and sim01 + sim02 + Reference_sim01.
 :::
 
-## Takeaways
+## Summary
 
-- **No PopPUNK database needed**: BigBacter v2 builds one for any species, from as few as **1 sample**
-- **Run → review → push** with `-resume`, so only results you've checked go into the database
-- The database **grows with every run**: new samples are compared against everything before them,
-  and old samples aren't reprocessed
-- **Public context is just an accession** in the samplesheet
-- Separate clusters and partitions are answers too: **Dan_Sample, PD1 and PD2 aren't part of this outbreak**
+:::: {.summary-row}
+::: {.summary-text}
+::: {.lead}
+With BigBacter v2, we were able to:
+:::
+
+::: {.numbered-steps .summary-steps}
+1. **Rapidly investigate the relatedness** of an uncommon pathogen (**no database setup required!**)
+2. **Rapidly integrate contextual samples** from public repositories
+3. **Automatically create meaningful reports** to share with our eager epidemiologists
+:::
+:::
+
+![](media/logos/bigbacter.png){.summary-logo fig-alt="BigBacter logo"}
+::::
 
 ## Resources
 
 - Docs: [nw-page.github.io/bigbacter-docs](https://nw-page.github.io/bigbacter-docs/){target="_blank"}
 - Code: [github.com/nw-page/bigbacter](https://github.com/nw-page/bigbacter){target="_blank"}
 - floc: [github.com/nw-page/floc](https://github.com/nw-page/floc){target="_blank"}
-- Demo files: [github.com/waphl-bioinformatics/presentations](https://github.com/waphl-bioinformatics/presentations/tree/v2.2.0/bigbacter-demo){target="_blank"}
+- polycore: [github.com/nw-page/polycore](https://github.com/nw-page/polycore){target="_blank"}
+- Demo files: [github.com/waphl-bioinformatics/presentations](https://github.com/waphl-bioinformatics/presentations/tree/main/bigbacter-demo){target="_blank"}
 
 ## Questions?

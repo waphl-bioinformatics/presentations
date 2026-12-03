@@ -144,3 +144,21 @@
 /* ---------- What's new in v2: two short cards ---------- */
 .reveal .v2-cards .box { height: 100%; }
 .reveal .v2-cards .box li { margin-bottom: 0.4em; }
+
+/* ---------- Summary: larger numbered points ---------- */
+.reveal .summary-steps ol > li { font-size: 1.1em; margin-bottom: 0.9em; }
+
+/* ---------- Summary: points on the left, large BigBacter logo on the right ---------- */
+.reveal .slides section .summary-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  margin-top: 0.4em;
+}
+.reveal .summary-row .summary-text { flex: 1 1 auto; }
+.reveal .summary-row p:has(> img.summary-logo) { margin: 0; flex: none; }
+.reveal .summary-row img.summary-logo {
+  width: 380px;
+  height: auto;
+  margin: 0;
+}
